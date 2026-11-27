@@ -1,11 +1,11 @@
-// Token Launch Radar — dashboard app (static, offline; data from data.js).
+// Token Launch Radar — dashboard app (static, offline; data from ../data.js).
 (function () {
   "use strict";
   var rows = window.RADAR_ROWS || [];
   var meta = window.RADAR_META || {};
   var $ = function (id) { return document.getElementById(id); };
 
-  var state = { q: "", cat: "", sort: "radarScore", minTvl: 100000000, top100: false, sel: null };
+  var state = { q: "", cat: "", sort: "impliedValueUsd", minTvl: 0, top100: false, sel: null };
 
   function fmtUsd(v) {
     if (v == null || isNaN(v)) return "—";
@@ -13,6 +13,10 @@
     if (v >= 1e6) return "$" + (v / 1e6).toFixed(1) + "M";
     if (v >= 1e3) return "$" + (v / 1e3).toFixed(0) + "K";
     return "$" + v.toFixed(0);
+  }
+  function fmtPct(v) {
+    if (v == null || isNaN(v)) return "—";
+    return (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -26,11 +30,11 @@
     var total = meta.totals || {};
     var top = rows[0];
     $("stats").innerHTML =
-      stat(fmtUsd(total.totalImpliedFdvUsd), "Total implied FDV") +
+      stat(fmtUsd(total.totalImpliedValueUsd), "Total implied value") +
       stat(String(total.boardRows || rows.length), "Pre-token protocols") +
-      stat(top ? esc(top.name) : "—", "#1 by radar score") +
-      stat(top ? fmtUsd(top.impliedFdvUsd) : "—", "#1 implied FDV");
-    var snap = (meta.snapshot && meta.snapshot.fetchedAt) || "";
+      stat(top ? esc(top.name) : "—", "#1 by implied value") +
+      stat(top ? fmtUsd(top.impliedValueUsd) : "—", "#1 implied value");
+    var snap = (meta.snapshot && meta.snapshot.asOf) || "";
     if (snap) $("snapDate").textContent = String(snap).slice(0, 10);
   }
   function stat(v, label) {
@@ -70,7 +74,7 @@
       }
       return true;
     });
-    out.sort(function (a, b) { return b[state.sort] - a[state.sort]; });
+    out.sort(function (a, b) { return (b[state.sort] == null ? -1e18 : b[state.sort]) - (a[state.sort] == null ? -1e18 : a[state.sort]); });
     if (state.top100) out = out.slice(0, 100);
     return out;
   }
@@ -84,16 +88,14 @@
     list.forEach(function (r) {
       html += '<tr data-slug="' + esc(r.slug) + '"' + (state.sel === r.slug ? ' class="sel"' : "") + ">" +
         "<td>" + r.rank + "</td>" +
-        '<td class="name"><b>' + esc(r.name) + "</b><small>" +
-          (r.relatedEntries && r.relatedEntries.length ? "+" + r.relatedEntries.length + " related: " + esc(r.relatedEntries.slice(0, 2).join(", ")) : "") +
-          "</small></td>" +
+        '<td class="name"><b>' + esc(r.name) + "</b><small>" + esc((r.chains || []).slice(0, 2).join(", ")) + "</small></td>" +
         '<td><span class="tag">' + esc(r.category) + "</span></td>" +
         '<td class="hide-m">' + esc((r.topChains || []).join(", ")) + "</td>" +
         '<td class="num">' + fmtUsd(r.tvlUsd) + "</td>" +
-        '<td class="num">' + fmtUsd(r.impliedFdvUsd) + "</td>" +
+        '<td class="num"><b>' + fmtUsd(r.impliedValueUsd) + "</b></td>" +
         '<td class="num"><span class="like ' + likeClass(r.launchLikelihood) + '">' + r.launchLikelihood + "</span>" +
         ' <span class="bar"><i style="width:' + r.launchLikelihood + '%"></i></span></td>' +
-        '<td class="num"><b>' + fmtUsd(r.radarScore) + "</b></td>" +
+        '<td class="num">' + fmtPct(r.change7dPct) + "</td>" +
         "</tr>";
     });
     $("rows").innerHTML = html;
@@ -107,36 +109,32 @@
     if (!r) { box.className = ""; box.innerHTML = ""; state.sel = null; render(); return; }
     state.sel = slug;
     var steps = r.farmPlan.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-    var links = "";
-    if (r.url) links += '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">Official site ↗</a>';
-    links += '<a href="' + esc(r.defillamaUrl) + '" target="_blank" rel="noopener">DefiLlama ↗</a>';
-    if (r.twitter) links += '<a href="https://x.com/' + esc(r.twitter) + '" target="_blank" rel="noopener">X @' + esc(r.twitter) + " ↗</a>";
     box.className = "open";
     box.innerHTML =
       "<h2>#" + r.rank + " · " + esc(r.name) + "</h2>" +
-      '<p class="meta">' + esc(r.category) + " · " + esc((r.chains || []).join(", ")) +
-      (r.relatedEntries && r.relatedEntries.length ? " · also tracked as: " + esc(r.relatedEntries.join(", ")) : "") + "</p>" +
+      '<p class="meta">' + esc(r.category) + " · " + esc((r.chains || []).join(", ")) + "</p>" +
       '<div class="dgrid">' +
       dstat(fmtUsd(r.tvlUsd), "TVL") +
-      dstat(fmtUsd(r.impliedFdvUsd), "Implied FDV (est.)") +
+      dstat(fmtUsd(r.impliedValueUsd), "Implied value (est.)") +
       dstat("×" + r.categoryMultiple, "Category multiple") +
       dstat(String(r.launchLikelihood) + " / 100", "Launch likelihood") +
-      dstat(fmtUsd(r.radarScore), "Radar score") +
-      dstat(r.tvlChange7dPct == null ? "—" : (r.tvlChange7dPct >= 0 ? "+" : "") + r.tvlChange7dPct.toFixed(1) + "%", "TVL change (7d)") +
-      dstat(String(r.audits), "Audits") +
+      dstat("×" + r.growthMultiplier, "Growth multiplier") +
+      dstat("×" + r.maturityMultiplier, "Maturity multiplier") +
+      dstat(fmtPct(r.change7dPct), "TVL change (7d)") +
       dstat(r.ageDays == null ? "—" : r.ageDays + " days", "Tracked since") +
       "</div>" +
       "<h3>Why it ranks here</h3>" +
-      "<p>Implied FDV = TVL (" + fmtUsd(r.tvlUsd) + ") × the " + esc(r.category) +
+      "<p>Implied value = TVL (" + fmtUsd(r.tvlUsd) + ") × the " + esc(r.category) +
       " category multiple (×" + r.categoryMultiple +
-      ", the median mcap/TVL of tokenized protocols in this category). Launch likelihood " +
-      r.launchLikelihood + "/100 comes from audits, age, multi-chain reach, 7-day TVL momentum and " +
-      "category. Radar score = implied FDV × likelihood. All figures are estimates from the DefiLlama snapshot.</p>" +
+      ", the median mcap/TVL of tokenized protocols in this category) × growth (×" +
+      r.growthMultiplier + ") × maturity (×" + r.maturityMultiplier +
+      ") × launch likelihood (" + r.launchLikelihood +
+      "/100, from age, multi-chain reach, 7-day TVL momentum and category). " +
+      "All figures are estimates from the sealed snapshot.</p>" +
       "<h3>Farm plan — " + esc(r.farmPlan.focus) + "</h3>" +
       "<ol>" + steps + "</ol>" +
       '<div class="note">No points program is claimed for this protocol unless verified — ' +
-      "confirm any campaign on its official channels. " + esc(r.farmPlan.costNote) + "</div>" +
-      '<div class="links">' + links + "</div>";
+      "confirm any campaign on its official channels. " + esc(r.farmPlan.costNote) + "</div>";
     render();
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -156,7 +154,7 @@
   document.querySelectorAll("thead th[data-k]").forEach(function (th) {
     th.addEventListener("click", function () {
       var k = th.getAttribute("data-k");
-      if (k === "rank") { state.sort = "radarScore"; }
+      if (k === "rank") { state.sort = "impliedValueUsd"; }
       else if (k === "name" || k === "category" || k === "chains") return;
       else state.sort = k;
       $("sort").value = state.sort;

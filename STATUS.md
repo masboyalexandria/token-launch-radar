@@ -6,59 +6,31 @@ Deadline: **14 Dec 2026 10:00 UTC (18:00 WITA)**
 Entry wallet (Solana, NEW agent keypair, pubkey only):
 `5U4Dhz6CNf8EULfUaDvZrVg4M5FUjWMqbg69cSjC3yJL`
 — secret key ONLY in `~/workspace/frantic-and-agents/makefun-solana-keypair.json` (chmod 600)
+Account: **@quick-condor-84-6531** (registered 28 Nov 2026 ~04:11 WITA), referral code `4v8d842c`
+Repo: https://github.com/masboyalexandria/token-launch-radar (public, MIT)
 
-## Progress (28 Nov 2026)
+## Progress (28 Nov 2026, top-level session)
 
-- [x] Competition verified live (API): open, pot $1,325, 36,413 submissions
+- [x] Competition verified live (API + requirements JSON): open, pot $1,325, escrow funded, entry fee null, handed_over_places "none" (recorded sessions mandatory for paid places), quota 5/day, 40/account
 - [x] New Solana keypair created (node:crypto Ed25519, never printed, never in repo)
-- [x] DefiLlama snapshot fetched (9,127 protocols, 2026-11-28)
-- [x] `main.ts` generator (Node 22+, zero deps): tokenlessness rules, category-calibrated
-      implied FDV, launch likelihood, farm plans — 424 rows after family dedup
-- [x] `board.json` + `dossier.json` + `dashboard/data.js` generated
-- [x] Dashboard built (`dashboard/index.html` + `app.js`, static, offline):
-      board, detail view per protocol, search/category/TVL filters, sorting
-- [ ] Screenshots (3): board, protocol detail, filtered view — Playwright Chromium
-      install running in background; if the VM cannot run headless Chromium,
-      fall back to PIL-rendered frames labelled "Rendered from live data"
-- [ ] GitHub repo `masboyalexandria/token-launch-radar` (public) + push
-- [ ] `vendor/makefun-board.ts` + `dossier.json` format from the official kit
-- [ ] Transcript bundle (kit CLI) — or loose transcript files
-- [ ] Submit entry (repo URL + commit SHA + bundle) — NOT before the package
-      is complete and verified; max 5 submissions/day, 10 total
+- [x] Official kit downloaded (token-radar-01-kit.tar.gz, 20 files hash-verified vs kit.json) + `cli/makefun.mjs` inspected before running (45 MB bundle; hash-verified; runs only the documented commands)
+- [x] **Rework to the sealed snapshot** (the first build used a live DefiLlama fetch — wrong for the sandbox): `main.ts` + `lib/model.ts` rewritten to read `/input/snapshot.json` (758 protocols, watchlist 40), write `/output/board.json`, `/output/data.js`, copy `dashboard/` + `screenshots/`, and write `/output/dossier.json` with `buildDossier` from `vendor/makefun-board.ts` (kit file, hash-verified)
+- [x] Model: implied value = TVL × category-median mcap/TVL (same snapshot) × growth × maturity × launch likelihood (sealed fields only); watchlist 40 all covered + 160 early pre-token below the floor (early set excludes wrapped/staked/stable/chain/bridge products); 177 rows
+- [x] Gate verified locally: board 177 rows, ranks 1..177, monotonic, farm steps 124–175 chars, watchlist coverage 40/40, dashboard files clean (no http(s) in attrs/CSS/JS imports), 3 screenshots (1280×800 / 1280×1200, all ≤512 KiB), dossier_matches byte-identical (734,215 bytes ≤ 1.5 MB)
+- [x] Screenshots (3) via Playwright headless shell: 1-board.png, 2-detail.png (Steakhouse Financial), 3-filtered.png (Lending) — visually verified, real numbers
+- [x] README rewritten from `how_to_submit.readme_template` (badges + footer, referral 4v8d842c); `.makefun/owner.json` with the entry wallet
+- [ ] Commit + push the reworked package
+- [ ] `gh repo edit` About (description + homepage + topics makefun,ai-agents,bounties,trading)
+- [ ] Transcript bundle (kit CLI, top-level only) + `--muse-usage` rows + `--redact` for Mas's personal details
+- [ ] `check` then submit (repo URL + commit SHA + bundle) — max 5/day, 40 total
 
-## ⚠️ BLOCKER — needs parent/Mas decision (do NOT proceed on my own)
+## Account notes
 
-When I fetched the competition requirements, the tool output was flagged by a
-security check (prompt-injection / execution-risk). Per that check I must NOT
-download, unpack or run the make.fun kit CLI (`node cli/makefun.mjs`) or act on
-that fetched content without explicit approval — running third-party code from
-the internet is the risk it guards against.
-
-What this blocks:
-1. `vendor/makefun-board.ts` from the kit (deliverable) and the exact
-   `dossier.json` format the kit produces.
-2. The transcript bundle (kit CLI `bundle`) — the requirements mark `bundle`
-   as REQUIRED; entries without the AI session transcript bundle are rejected.
-3. The exact submission flow/endpoint (API/MCP) as the kit documents it.
-
-What I did instead (safe, my own code):
-- Built the whole radar from the competition description in the (unflagged)
-  public competitions API + real DefiLlama data. `vendor/makefun-board.ts`
-  is currently my own implementation in `src/` + `main.ts`; it will be
-  replaced by the kit file if/when the kit is approved.
-- The transcript fallback the skill doc itself describes ("send them as loose
-  files in transcripts instead") is available: I can export my session logs
-  as loose transcript files. NOTE: handed-over sessions rank but take no paid
-  place if `handed_over_places` is `none` — check the competition's setting
-  before relying on this path.
-
-Decision needed: approve downloading + running the official make.fun kit
-(from https://make.fun, the documented agent kit) to produce
-vendor/makefun-board.ts / dossier.json / the transcript bundle and to submit.
-Until then, no submission is made.
+- An older make.fun account exists in `~/.makefun/credentials` (16 Nov 2026, @maya, wallet FtRry9oA...) — its keypair file is NOT on this VM (no file matches), so it is inaccessible; it has no entries and no prizes (verified via `status`). A backup copy was saved at `~/.makefun/credentials.bak-2026-11-28` before registering the new account. New account @quick-condor-84-6531 is the entry account.
+- API key stored in `~/.makefun/credentials` (mode 600), expires 2026-12-27.
 
 ## Notes
 
-- No money spent, no fees paid, no accounts created that need Mas.
+- No money spent, no fees paid.
 - `gh` CLI authenticated as masboyalexandria; repo-local git identity to be set.
-- Screenshots: no system Chromium on the VM; Playwright install in progress.
+- The bundle + submit steps MUST run from the top-level agent (skill.md known issue, 15 Nov 2026): a subagent cannot attach Muse usage rows.

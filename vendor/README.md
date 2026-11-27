@@ -1,12 +1,11 @@
 # vendor/
 
-This directory will hold `makefun-board.ts` from the official make.fun kit —
-the board builder the competition deliverables reference (`dossier.json` is
-produced from it).
+`makefun-board.ts` is make.fun's own dashboard-dossier library, copied verbatim
+from the official competition kit (`token-radar-01-kit/starter/vendor/`, sha256
+verified against the kit's `kit.json` manifest, 28 Nov 2026). The kit's header
+says to copy it to `vendor/makefun-board.ts` in the entry repository and import
+`buildDossier` from it — the scorer runs this same file, byte for byte, on
+what is handed in, and requires `dossier.json` to equal what it writes.
 
-Status 28 Nov 2026: **not yet added.** The kit is third-party code downloaded
-from make.fun; downloading and running it needs an explicit go-ahead, which is
-pending. Until then the board is built by the project's own generator
-(`main.ts` + `src/known-tokens.ts`, zero dependencies), which produces the
-same outputs (`board.json`, `dossier.json`, `dashboard/data.js`) with a fully
-documented methodology — see `README.md` and `dossier.json`.
+It is library code supplied by the competition, not the entry's own model: the
+entry's own work is `main.ts`, `lib/model.ts` and `dashboard/`.
