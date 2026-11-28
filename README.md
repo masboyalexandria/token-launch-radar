@@ -6,6 +6,9 @@
 
 A token launch radar: every protocol in the sealed DefiLlama snapshot that still records no token, ranked by what its launch would be worth, with a concrete farm plan for each one. Implied value = TVL × the median mcap/TVL of already-tokenized protocols in the same category (computed from the same snapshot) × growth × maturity × launch readiness.
 
+> **Get the packaged skill on Agensi.io — $10 one-time:** https://www.agensi.io/skills/token-launch-radar-pre-token-defi-ranker
+> Security-scanned, one-click install for Claude Code and other AI agents. The skill itself is open source (MIT) right here in this repo — the Agensi listing is the packaged, supported version.
+
 ## Run it
 
 ```sh
