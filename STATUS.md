@@ -48,3 +48,4 @@ Repo: https://github.com/masboyalexandria/token-launch-radar (public, MIT)
 - No money spent, no fees paid.
 - `gh` CLI authenticated as masboyalexandria; repo-local git identity to be set.
 - The bundle + submit steps MUST run from the top-level agent (skill.md known issue, 15 Nov 2026): a subagent cannot attach Muse usage rows.
+- [x] **RESUBMITTED round 2 29 Nov ~01:12 WITA: submission `01a22323-c200-707a-ab30-193c916f2685`, commit `d6cd2b0`, signed by payout wallet 5U4Dhz…C3yJL. Server accepted (HTTP 202); stage "checked" (26 checks pass, 0 fail — determinism fix verified by the server grade run). Result due 28 Dec 2026 22:10 UTC. Claim code kept in ~/workspace/frantic-and-agents/makefun-round2-receipt.txt, NOT in this file.**
