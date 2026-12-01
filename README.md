@@ -6,7 +6,10 @@
 
 A token launch radar: every protocol in the sealed DefiLlama snapshot that still records no token, ranked by what its launch would be worth, with a concrete farm plan for each one. Implied value = TVL × the median mcap/TVL of already-tokenized protocols in the same category (computed from the same snapshot) × growth × maturity × launch readiness.
 
-> **Get the packaged skill (Airdrop Radar) on Agensi.io — $8.50 while the 15% launch deal runs (ends 7 December), then $10 one-time:** https://www.agensi.io/skills/token-launch-radar-pre-token-defi-ranker
+> **Get the packaged skill (Airdrop Radar) on Agensi.io — $8.50 while the 15% launch deal runs (ends 7 December), then $10 one-time:** https://www.agensi.io/r/MASBOY?to=/skills/token-launch-radar-pre-token-defi-ranker
+
+Links to Agensi on this page are affiliate links — if you join through them, I earn a commission on purchases for 6 months at no extra cost to you.
+
 > Security-scanned, one-click install for Claude Code and other AI agents. The skill itself is open source (MIT) right here in this repo — the Agensi listing is the packaged, supported version.
 
 ## Live board preview (1 December 2026)
@@ -26,9 +29,9 @@ The full board has 182 rows with a farm plan for each one. Top 10 by implied lau
 | 9 | Nonce Capital | $35.0M | $480.1M |
 | 10 | Symbiotic | $25.7M | $218.3M |
 
-Get the full board, the farm plan for every protocol, and the live-yields step in the Airdrop Radar skill for Claude Code on Agensi — $8.50 while the 15% launch deal runs (ends 7 December), then $10: https://www.agensi.io/skills/token-launch-radar-pre-token-defi-ranker
+Get the full board, the farm plan for every protocol, and the live-yields step in the Airdrop Radar skill for Claude Code on Agensi — $8.50 while the 15% launch deal runs (ends 7 December), then $10: https://www.agensi.io/r/MASBOY?to=/skills/token-launch-radar-pre-token-defi-ranker
 
-**Free companion skill:** [Yield Snapshot — Top 10 Conservative Stablecoin Pools](https://www.agensi.io/skills/yield-snapshot-top-10-conservative-stablecoin-pools) — today's safest stablecoin yields in one page, from a 15,900-pool scan (top conservative pool 1 Dec: apyx-protocol APXUSD, 13.89% APY, $126.5M TVL, no risk flags). Free on Agensi. The full 730-pool ranking with risk tiers is [Stablecoin Yield Scout](https://www.agensi.io/skills/stablecoin-yield-scout-apy-ranker-with-risk-flags).
+**Free companion skill:** [Yield Snapshot — Top 10 Conservative Stablecoin Pools](https://www.agensi.io/r/MASBOY?to=/skills/yield-snapshot-top-10-conservative-stablecoin-pools) — today's safest stablecoin yields in one page, from a 15,900-pool scan (top conservative pool 1 Dec: apyx-protocol APXUSD, 13.89% APY, $126.5M TVL, no risk flags). Free on Agensi. The full 730-pool ranking with risk tiers is [Stablecoin Yield Scout](https://www.agensi.io/r/MASBOY?to=/skills/stablecoin-yield-scout-apy-ranker-with-risk-flags).
 
 Implied value is a model estimate from the snapshot's own figures, not a prediction that a token will launch or what it will be worth. Not financial advice.
 
