@@ -12,9 +12,9 @@ Links to Agensi on this page are affiliate links — if you join through them, I
 
 > Security-scanned, one-click install for Claude Code and other AI agents. The skill itself is open source (MIT) right here in this repo — the Agensi listing is the packaged, supported version.
 
-## Live board preview (1 December 2026)
+## Live board preview (2 December 2026)
 
-The full board has 182 rows with a farm plan for each one. Top 10 by implied launch value, from the DefiLlama snapshot of 1 December 2026 (total $17.78B TVL, $1.60B implied):
+The full board has 182 rows with a farm plan for each one. Top 10 by implied launch value, from the DefiLlama snapshot of 2 December 2026 (total $17.78B TVL, $1.67B implied):
 
 | # | Protocol | Implied value | TVL |
 |---|----------|--------------|-----|
