@@ -6,8 +6,29 @@
 
 A token launch radar: every protocol in the sealed DefiLlama snapshot that still records no token, ranked by what its launch would be worth, with a concrete farm plan for each one. Implied value = TVL × the median mcap/TVL of already-tokenized protocols in the same category (computed from the same snapshot) × growth × maturity × launch readiness.
 
-> **Get the packaged skill on Agensi.io — $10 one-time:** https://www.agensi.io/skills/token-launch-radar-pre-token-defi-ranker
+> **Get the packaged skill on Agensi.io — $8.50 while the 15% launch deal runs (ends 7 December), then $10 one-time:** https://www.agensi.io/skills/token-launch-radar-pre-token-defi-ranker
 > Security-scanned, one-click install for Claude Code and other AI agents. The skill itself is open source (MIT) right here in this repo — the Agensi listing is the packaged, supported version.
+
+## Live board preview (1 December 2026)
+
+The full board has 182 rows with a farm plan for each one. Top 10 by implied launch value, from the DefiLlama snapshot of 1 December 2026 (total $17.78B TVL, $1.60B implied):
+
+| # | Protocol | Implied value | TVL |
+|---|----------|--------------|-----|
+| 1 | Sentora Curator | $266.5M | $2,745.4M |
+| 2 | Steakhouse Financial | $245.3M | $2,464.0M |
+| 3 | Gauntlet | $178.5M | $1,601.3M |
+| 4 | Tydro | $70.4M | $505.2M |
+| 5 | BitFi Basis | $47.6M | $215.6M |
+| 6 | OnRe | $38.5M | $292.6M |
+| 7 | Polymarket International | $37.6M | $302.6M |
+| 8 | Bittensor dTAO | $35.8M | $315.9M |
+| 9 | Nonce Capital | $35.0M | $480.1M |
+| 10 | Symbiotic | $25.7M | $218.3M |
+
+Get the full board, the farm plan for every protocol, and the live-yields step in the Token Launch Radar skill for Claude Code on Agensi — $8.50 while the 15% launch deal runs (ends 7 December), then $10: https://www.agensi.io/skills/token-launch-radar-pre-token-defi-ranker
+
+Implied value is a model estimate from the snapshot's own figures, not a prediction that a token will launch or what it will be worth. Not financial advice.
 
 ## Run it
 
