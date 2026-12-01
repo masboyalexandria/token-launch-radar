@@ -28,6 +28,8 @@ The full board has 182 rows with a farm plan for each one. Top 10 by implied lau
 
 Get the full board, the farm plan for every protocol, and the live-yields step in the Token Launch Radar skill for Claude Code on Agensi — $8.50 while the 15% launch deal runs (ends 7 December), then $10: https://www.agensi.io/skills/token-launch-radar-pre-token-defi-ranker
 
+**Free companion skill:** [Yield Snapshot — Top 10 Conservative Stablecoin Pools](https://www.agensi.io/skills/yield-snapshot-top-10-conservative-stablecoin-pools) — today's safest stablecoin yields in one page, from a 15,900-pool scan (top conservative pool 1 Dec: apyx-protocol APXUSD, 13.89% APY, $126.5M TVL, no risk flags). Free on Agensi. The full 730-pool ranking with risk tiers is [Stablecoin Yield Scout](https://www.agensi.io/skills/stablecoin-yield-scout-live-apy-ranker-with-risk-tiers).
+
 Implied value is a model estimate from the snapshot's own figures, not a prediction that a token will launch or what it will be worth. Not financial advice.
 
 ## Run it
